@@ -1,12 +1,14 @@
-# Printable OLED Humidity Sensor
+# Printed Flexible AC Electroluminescent Humidity Indicator
 
-**Printable organic light-emitting diodes for transparent display and visualized humidity sensing**
+**A printed, flexible AC electroluminescent (EL) panel that visually indicates high humidity — inkjet + blade coating, lithography-free**
 
-Laboratory-stage work from an unpublished 2026 manuscript by Maximilian B. Kopp.
+[![Status](https://img.shields.io/badge/Manuscript-under_review_(J._Soc._Inf._Display)-lightgrey)]()
+
+Laboratory-stage work by Maximilian B. Kopp. The manuscript is under review at the *Journal of the Society for Information Display*. An earlier draft used the term "printable OLED"; the device is described here as an AC-driven electroluminescent panel, matching the submitted manuscript. The repository name is kept for link stability.
 
 ## Overview
 
-This repository documents a printable organic light-emitting diode (OLED) platform that combines a transparent, flexible display with visualized humidity sensing. Devices are fabricated with a hybrid, lithography-free process: inkjet printing for the electrodes and blade coating for the functional layers. The work is at the laboratory stage.
+This repository documents a printed AC electroluminescent platform that combines a transparent, flexible display with visualized humidity sensing. Devices are fabricated with a hybrid, lithography-free process: inkjet printing for the electrodes and blade coating for the functional layers. The work is at the laboratory stage.
 
 The manuscript describes potential applications in automotive head-up displays (HUDs), smart packaging, wearable electronics, and smart homes. Those uses are presented here only as potential applications discussed in the manuscript, not as products or commercial claims.
 
@@ -24,7 +26,7 @@ Under an applied AC or DC bias, charge carriers injected from the interdigitated
 
 ## Fabrication process and parameters
 
-Process details are taken from section 4.2. Materials listed with “e.g.” are recorded as the manuscript states them.
+Process details are taken from section 4.2. Materials listed with "e.g." are recorded as the manuscript states them.
 
 - **Substrate.** Flexible PET is cleaned in an ultrasonic bath with acetone and then isopropyl alcohol, and dried with nitrogen.
 - **Bottom electrodes (inkjet printing).** An Epson R230 piezoelectric inkjet printer or equivalent deposits silver nano-particle ink (e.g., Mitsubishi Paper Mills) as a cross-finger array. Stated optimized parameters: nozzle diameter 30–90 µm, printing speed 1–2 mm/s, curing at 80–120 °C for 30 min, electrode spacing 0.5 mm.
@@ -65,6 +67,11 @@ Full captions are in [`figures/paper/README.md`](figures/paper/README.md).
 ![Hand-drawn luminescence patterns, manuscript Figure 3](figures/paper/fig03-hand-drawn-luminescence-patterns.jpg)
 
 *Manuscript Figure 3 (§5.3): Photos: Hand-drawn luminescence patterns — localized emission triggered by finger. Caption as printed on the figure.*
+
+## Limitations
+
+- Laboratory-stage devices; results are as stated in the manuscript, which is still under peer review.
+- Humidity response was characterized on bench samples only; long-term stability and calibration are not yet established.
 
 ## Citation
 
