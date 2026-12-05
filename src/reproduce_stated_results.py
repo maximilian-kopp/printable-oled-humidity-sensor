@@ -1,122 +1,76 @@
 #!/usr/bin/env python3
-"""Check that stated values in the packaged CSVs match the manuscript prose."""
+"""Arithmetic checks on the values in data/panel-summary-results.csv.
+
+Only relationships that can be checked from numbers printed in the manuscript's
+text are tested here (for example, the relative increase from 1021 to 1550
+cd/m2, and the nominal bending strain from the stack thickness). Quantities
+that need the raw sweeps are covered by analyze_d1.py when the appendix tables
+are present in data/.
+"""
 from __future__ import annotations
 
 import csv
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+DATA = Path(__file__).resolve().parents[1] / "data" / "panel-summary-results.csv"
 
 
-def load(name: str) -> list[dict[str, str]]:
-    path = DATA / name
-    comments_ok = False
-    with path.open(encoding="utf-8") as f:
-        # skip comment lines
+def load() -> dict[str, float | str]:
+    with DATA.open(encoding="utf-8") as f:
         lines = [ln for ln in f if not ln.startswith("#") and ln.strip()]
-    reader = csv.DictReader(lines)
-    rows = list(reader)
-    if not rows:
-        raise SystemExit(f"{name}: no data rows")
-    comments_ok = True
-    return rows
+    out = {}
+    for row in csv.DictReader(lines):
+        try:
+            out[row["quantity"]] = float(row["value"])
+        except ValueError:
+            out[row["quantity"]] = row["value"]
+    return out
 
 
-def get(rows, key, field, value_field="value"):
-    hits = [r for r in rows if r[field] == key]
-    if len(hits) != 1:
-        raise SystemExit(f"expected one row for {field}={key!r}, found {len(hits)}")
-    return hits[0][value_field]
-
-
-def parse_range(s: str) -> tuple[float, float]:
-    a, b = s.split("-")
-    return float(a), float(b)
+def check(name: str, ok: bool, detail: str) -> bool:
+    print(f"{'PASS' if ok else 'FAIL'}  {name}: {detail}")
+    return ok
 
 
 def main() -> int:
-    results = load("oled-stated-results.csv")
-    params = load("oled-fabrication-parameters.csv")
-    arch = load("oled-device-architecture.csv")
-    market = load("oled-section6-market-projections-as-stated.csv")
-    lit = load("literature-cited-values-not-this-work.csv")
+    v = load()
+    results = []
 
-    print("Printable OLED manuscript: stated-number checks")
-    print("----------------------------------------------")
+    l30, l90 = v["luminance_30_rh"], v["luminance_90_rh_humidity_sweep"]
+    rel = 100 * (l90 - l30) / l30
+    results.append(check("relative increase 30 -> 90% RH", round(rel, 1) == v["relative_increase_30_to_90_rh"],
+                         f"100 x (1550 - 1021) / 1021 = {rel:.2f}% (stated {v['relative_increase_30_to_90_rh']}%)"))
 
-    # Luminance wording is consistent in abstract and §5.1 (same CSV row).
-    lum = get(results, "maximum_luminance", "quantity")
-    assert lum == ">2350", lum
-    print(f"Maximum luminance (abstract and §5.1): {lum} cd/m²")
+    l90_vs = v["luminance_voltage_sweep_90_rh_800vpp"]
+    rel_vs = 100 * (l90_vs - l30) / l30
+    results.append(check("relative increase in the voltage sweep at 800 Vpp", round(rel_vs, 1) == v["relative_increase_in_voltage_sweep_800vpp"],
+                         f"100 x (1160 - 1021) / 1021 = {rel_vs:.2f}% (stated {v['relative_increase_in_voltage_sweep_800vpp']}%)"))
 
-    rh = get(results, "humidity_response_range", "quantity")
-    lo, hi = parse_range(rh)
-    assert (lo, hi) == (30.0, 90.0)
-    print(f"Humidity range (abstract, §3.2, §5.2): {lo:.0f}–{hi:.0f} % RH")
+    span = l90 - l30
+    hyst = 100 * 23 / span
+    results.append(check("hysteresis as a share of the span", round(hyst, 2) == v["hysteresis_max_branch_difference"],
+                         f"100 x 23 / {span:.0f} = {hyst:.2f}% (stated {v['hysteresis_max_branch_difference']}%)"))
 
-    sens = get(results, "humidity_sensitivity", "quantity")
-    assert sens == "up to 52", sens
-    print(f"Sensitivity as stated in §5.2: {sens}%")
+    share = 100 * 476 / span
+    results.append(check("share of the increase above 70% RH", round(share) == v["share_of_increase_between_70_and_90_rh"],
+                         f"476 / {span:.0f} = {share:.1f}% (stated about {v['share_of_increase_between_70_and_90_rh']:.0f}%)"))
 
-    retained = get(results, "luminance_retained_at_90_deg_bend", "quantity")
-    assert retained == ">85", retained
-    bend = get(results, "bending_curvature", "quantity")
-    assert bend == "90", bend
-    cycles = get(results, "bending_cycles_stable", "quantity")
-    assert cycles == ">200", cycles
-    print(f"Bend test (§5.1): retain {retained}% of initial luminance at {bend}°; stable over {cycles} cycles")
+    t = v["stack_thickness_total"]
+    strain = 100 * (t * 1e-6) / (2 * 10e-3)
+    results.append(check("nominal bending strain at 10 mm radius", round(strain, 2) == v["nominal_outer_surface_strain_10mm_radius"],
+                         f"t / (2R) = {t:.0f} um / (2 x 10 mm) = {strain:.2f}% (stated {v['nominal_outer_surface_strain_10mm_radius']}%)"))
 
-    wet = get(results, "interactive_wetting_dewetting_cycles_tested", "quantity")
-    assert wet == "2000", wet
-    print(f"Interactive cycles tested (§5.3): {wet}")
+    r0, r1 = v["sheet_resistance_before_cycling"], v["sheet_resistance_after_500_cycles"]
+    change = 100 * (r1 - r0) / r0
+    results.append(check("sheet-resistance increase after 500 bends", round(change) == 19,
+                         f"({r1} - {r0}) / {r0} = {change:.1f}% (manuscript: 19%)"))
 
-    # Electrode spacing appears in both the hypothesis and the process section.
-    spacing_result = get(results, "electrode_spacing", "quantity")
-    spacing_param = get(
-        [r for r in params if r["parameter"] == "electrode_spacing"],
-        "electrode_spacing",
-        "parameter",
-    ) if False else None
-    spacing_rows = [r for r in params if r["parameter"] == "electrode_spacing"]
-    assert len(spacing_rows) == 1
-    spacing_param = spacing_rows[0]["value"]
-    assert spacing_result == "0.5" and spacing_param == "0.5"
-    print(f"Electrode spacing (§3.2 and §4.2): {spacing_param} mm (matches in both CSVs)")
+    results.append(check("functional devices in the batch", v["devices_functional_in_batch"] <= v["devices_fabricated_in_batch"],
+                         f"{v['devices_functional_in_batch']:.0f} of {v['devices_fabricated_in_batch']:.0f}"))
 
-    # Process range arithmetic: each stated min–max range is well ordered.
-    range_params = [
-        "nozzle_diameter",
-        "printing_speed",
-        "curing_temperature",
-        "blade_height",
-    ]
-    for r in params:
-        if r["parameter"] in range_params and "-" in r["value"]:
-            a, b = parse_range(r["value"])
-            assert a < b, r
-            print(f"  range OK: {r['step']} {r['parameter']} = {r['value']} {r['unit']} ({a} < {b})")
-
-    # Both blade-coated functional films use the stated coating speed of 5 mm/s.
-    speeds = [r["value"] for r in params if r["parameter"] == "coating_speed"]
-    assert speeds == ["5", "5"], speeds
-    print("Dielectric and emitting-layer coating speed (§4.2): both 5 mm/s")
-
-    # Architecture has five layers from the substrate upward.
-    assert [r["order_from_substrate"] for r in arch] == ["1", "2", "3", "4", "5"]
-    assert "PET" in arch[0]["layer"]
-    print("Architecture (§4.1): 5 layers, PET substrate first")
-
-    # Market and literature files load and have the stated counts (transcription checks only).
-    assert len(market) == 3
-    assert len(lit) == 7
-    print(f"Section 6 market-projection rows loaded: {len(market)}")
-    print(f"Literature-cited (not this work) rows loaded: {len(lit)}")
-
-    print()
-    print("RESULT: PASS (stated values match the packaged CSVs)")
-    return 0
+    print("RESULT:", "PASS" if all(results) else "FAIL")
+    return 0 if all(results) else 1
 
 
 if __name__ == "__main__":

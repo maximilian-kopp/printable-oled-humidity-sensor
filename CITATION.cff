@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the repository and, once published, the paper."
+title: "Printed flexible AC electroluminescent humidity indicator: data and analysis"
+authors:
+  - family-names: Kopp
+    given-names: Maximilian B.
+    orcid: "https://orcid.org/0009-0008-6431-8137"
+    affiliation: Rice University
+repository-code: "https://github.com/maximilian-kopp/printable-oled-humidity-sensor"
+abstract: "Summary values, fabrication parameters and analysis scripts for a printed, flexible AC electroluminescent panel with a hygroscopic top layer that brightens in humid air (laboratory stage; one representative device)."
+keywords:
+  - electroluminescence
+  - printed electronics
+  - inkjet printing
+  - humidity indicator
+  - flexible display
+license: MIT
+references:
+  - type: unpublished
+    title: "Printed Flexible AC Electroluminescent Panel for Visual Indication of High Humidity"
+    notes: "Manuscript submitted to the Journal of the Society for Information Display (under review)."
+    authors:
+      - family-names: Kopp
+        given-names: Maximilian B.

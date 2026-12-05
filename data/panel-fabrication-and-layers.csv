@@ -1,0 +1,8 @@
+# Source: Kopp, M. B. Printed Flexible AC Electroluminescent Panel for Visual Indication of High Humidity. Manuscript submitted to the Journal of the Society for Information Display (under review). Section 3.1 and 4.1.
+# Materials are named as in the manuscript; all pastes were used as received.
+order_from_substrate,layer,method,material_as_stated,key_parameters,dry_thickness_um
+1,PET substrate,cleaning,plain PET 100 um without conductive coating,"acetone then isopropyl alcohol, dried with nitrogen",100
+2,interdigitated electrodes,inkjet printing,"silver nanoparticle ink (Mitsubishi); Epson R230 piezoelectric inkjet printer","nominal 0.5 mm gap; nozzle diameter 30-90 um; print speed 1-2 mm/s; cured 120 C for 30 min",
+3,dielectric,blade coating,LUMI-DE10U (BaTiO3/polymer),"blade gap 150-200 um; 5 mm/s; cured 120 C for 30 min",30
+4,emitting layer,blade coating,LUMI-AB50S (ZnS:Cu phosphor),"blade gap 100-150 um; 5 mm/s; cured 120 C for 30 min",40
+5,humidity-responsive layer,blade coating,LUMI-MW10B (humidity-sensitive polymer),"blade gap 100 um; 5 mm/s; dried 100 C for 10 min",20

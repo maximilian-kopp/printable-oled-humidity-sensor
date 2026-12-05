@@ -1,0 +1,22 @@
+# Source: Kopp, M. B. Printed Flexible AC Electroluminescent Panel for Visual Indication of High Humidity. Manuscript submitted to the Journal of the Society for Information Display (under review). Values as stated in the abstract and Section 5.
+# All quantitative results are from one representative device (D1). Device-to-device variation has not been evaluated; no error bars are given.
+# Drive: sinusoidal, 1 kHz. Humidity measurements at 25 C. Luminance measured with a luminance meter at 500 mm, spot about 10 mm diameter, dark room.
+quantity,value,unit,condition,section
+luminance_30_rh,1021,cd/m2,800 Vpp; 30% RH; humidity sweep,5.2
+luminance_90_rh_humidity_sweep,1550,cd/m2,800 Vpp; 90% RH after additional 30 min equilibration,5.2
+relative_increase_30_to_90_rh,51.8,percent,"100 x (L90 - L30) / L30; near-equilibrium response of D1, not a calibration",5.2
+share_of_increase_between_70_and_90_rh,90,percent,476 of 529 cd/m2 total increase,5.2
+hysteresis_max_branch_difference,4.35,percent of luminance span,largest difference of 23 cd/m2 at 85% RH; 5 min dwell per intermediate point,5.2
+t90_response_30_to_90_rh,27.2,s,20 um humidity-responsive layer; 5-8 s manual transfer between chambers,5.3
+t90_recovery_90_to_30_rh,52.1,s,20 um humidity-responsive layer; 5-8 s manual transfer between chambers,5.3
+luminance_voltage_sweep_90_rh_800vpp,1160,cd/m2,voltage sweep; 90% RH reading taken without the 30 min equilibration,5.6
+relative_increase_in_voltage_sweep_800vpp,13.6,percent,same device; reading depends on equilibration time,5.6
+bending_retention_after_cycling,88.1,percent of flat-state luminance,500 cycles at 10 mm radius; 1400 Vpp,5.4
+sheet_resistance_before_cycling,0.85,ohm per square,four-point probe,5.4
+sheet_resistance_after_500_cycles,1.01,ohm per square,four-point probe,5.4
+stack_thickness_total,190,um,"PET 100 + dielectric 30 + emitter 40 + humidity layer 20, approximate",5.4
+nominal_outer_surface_strain_10mm_radius,0.95,percent,t/(2R) with neutral axis at mid-thickness,5.4
+electrode_gap,0.5,mm,coplanar interdigitated silver electrodes,3.1
+active_area,20 x 20,mm,,4.1
+devices_fabricated_in_batch,24,count,,4.1
+devices_functional_in_batch,19,count,,4.1

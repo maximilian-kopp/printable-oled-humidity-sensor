@@ -1,110 +1,98 @@
 # Printed Flexible AC Electroluminescent Humidity Indicator
 
-**A printed, flexible AC electroluminescent (EL) panel that visually indicates high humidity — inkjet + blade coating, lithography-free**
+**A printed, flexible AC electroluminescent (ACEL) panel that brightens in humid air — inkjet-printed electrodes and blade-coated functional layers on PET, no lithography**
 
 [![Status](https://img.shields.io/badge/Manuscript-under_review_(J._Soc._Inf._Display)-lightgrey)]()
 
-Laboratory-stage work by Maximilian B. Kopp. The manuscript is under review at the *Journal of the Society for Information Display*. An earlier draft used the term "printable OLED"; the device is described here as an AC-driven electroluminescent panel, matching the submitted manuscript. The repository name is kept for link stability.
+Laboratory-stage work by Maximilian B. Kopp. The manuscript, *Printed Flexible AC Electroluminescent Panel for Visual Indication of High Humidity*, is under review at the *Journal of the Society for Information Display*. An earlier draft called the device a "printable OLED". That term does not describe it: the emitter is a ZnS:Cu **powder phosphor** driven by an alternating field, so the device is an AC electroluminescent panel. The repository name is kept for link stability.
 
 ## Overview
 
-This repository documents a printed AC electroluminescent platform that combines a transparent, flexible display with visualized humidity sensing. Devices are fabricated with a hybrid, lithography-free process: inkjet printing for the electrodes and blade coating for the functional layers. The work is at the laboratory stage.
+A hygroscopic polymer layer on top of a coplanar-electrode ACEL stack changes how much of the applied voltage reaches the phosphor as the humidity changes, so the panel gets brighter in humid air and the humidity is read out as brightness, with no meter, processor or display. The same layer also responds to local moisture: tracing the surface with a wet fingertip lights up the path.
 
-The manuscript describes potential applications in automotive head-up displays (HUDs), smart packaging, wearable electronics, and smart homes. Those uses are presented here only as potential applications discussed in the manuscript, not as products or commercial claims.
+The panel is reported as a **prototype for visual threshold indication of high humidity**, not as a calibrated sensor. All quantitative results come from one representative device (D1).
 
-## Device architecture
+## Device structure
 
-As stated in the abstract and in section 4.1, the multilayer stack is:
+![Device schematic](figures/fig1-device-schematic.png)
 
-1. Flexible PET substrate
-2. Inkjet-printed silver nano-particle interdigitated (cross-finger) electrodes
-3. Blade-coated dielectric layer
-4. Blade-coated organic emitting layer
-5. Blade-coated humidity-responsive interactive layer
+*(a) Layer sequence in cross-section (not to scale); all layers above the electrodes are blade-coated. (b) Top view of the coplanar interdigitated electrodes (schematic; finger number not to scale). Schematic from the submitted manuscript.*
 
-Under an applied AC or DC bias, charge carriers injected from the interdigitated electrodes recombine in the emitting layer and produce light. The top humidity-responsive layer is hygroscopic; the manuscript states that changes in ambient humidity modulate its ionic conductivity or dielectric constant, which in turn changes the luminescent intensity, so that humidity is read out as a visible brightness change. The same field-perturbation principle is used for non-contact interaction (a wet finger or a nearby object locally triggering emission).
+| Layer | Method | Material as stated | Dry thickness |
+|-------|--------|--------------------|---------------|
+| PET substrate | cleaned (acetone, isopropyl alcohol, N₂) | plain PET, 100 µm | 100 µm |
+| Interdigitated electrodes | inkjet printing, Epson R230 | silver nanoparticle ink (Mitsubishi), 0.5 mm gap | — |
+| Dielectric | blade coating | LUMI-DE10U (BaTiO₃/polymer) | 30 µm |
+| Emitting layer | blade coating | LUMI-AB50S (ZnS:Cu phosphor) | 40 µm |
+| Humidity-responsive layer | blade coating | LUMI-MW10B (humidity-sensitive polymer) | 20 µm |
 
-## Fabrication process and parameters
+Process parameters, cure temperatures and blade gaps are in [`data/panel-fabrication-and-layers.csv`](data/panel-fabrication-and-layers.csv). The active area is 20 mm × 20 mm. Of 24 devices fabricated in the batch, 19 were functional.
 
-Process details are taken from section 4.2. Materials listed with "e.g." are recorded as the manuscript states them.
+## Operating principle (qualitative)
 
-- **Substrate.** Flexible PET is cleaned in an ultrasonic bath with acetone and then isopropyl alcohol, and dried with nitrogen.
-- **Bottom electrodes (inkjet printing).** An Epson R230 piezoelectric inkjet printer or equivalent deposits silver nano-particle ink (e.g., Mitsubishi Paper Mills) as a cross-finger array. Stated optimized parameters: nozzle diameter 30–90 µm, printing speed 1–2 mm/s, curing at 80–120 °C for 30 min, electrode spacing 0.5 mm.
-- **Dielectric layer (blade coating).** Dielectric ink (e.g., LUMI-DE10U). Blade height 150–200 µm, coating speed 5 mm/s, curing at 120 °C for 30 min.
-- **Emitting layer (blade coating).** Organic electroluminescent ink (e.g., LUMI-AB50S). Blade height 100–150 µm, coating speed 5 mm/s, annealing at 120 °C for 30 min.
-- **Humidity-interactive layer (blade coating).** Humidity-responsive ink (e.g., LUMI-MW10B), dried at 100 °C for 10 min.
+Because both electrodes lie on the substrate, the field between neighboring fingers fringes upward through the dielectric and emitting layers and reaches the top layer, which is open to ambient air. Treating the dielectric, emitter and humidity layer as impedances in series along the field path, water uptake lowers the impedance of the humidity layer, a larger share of the voltage falls across the phosphor, and the luminance, which rises steeply with the voltage across the phosphor, increases. The impedances of the individual layers were not measured, so this is a qualitative interpretation consistent with the observed brightening. It also predicts that the relative humidity response should shrink at high drive, as the luminance saturates, which is what the voltage sweep shows. See [docs/method-notes.md](docs/method-notes.md).
 
-## Key Results
+## Results (device D1)
 
-Values below are only those stated in the manuscript. The work is at the laboratory stage.
+Values are as stated in the manuscript's abstract and Section 5 ([`data/panel-summary-results.csv`](data/panel-summary-results.csv)). Drive: sinusoidal, 1 kHz; humidity measurements at 25 °C.
 
-| Quantity | Value | Source |
-|----------|-------|--------|
-| Maximum luminance | exceeds 2350 cd/m² | abstract and §5.1 |
-| Humidity response range | 30–90% RH | abstract, §3.2, and §5.2 |
-| Humidity sensitivity | up to 52%, defined in the manuscript as the relative change in intensity per unit RH change | §5.2 |
-| Luminance retained when bent to a 90° curvature radius | over 85% of initial luminance | §5.1 |
-| Repeated bending | performance remains stable over >200 cycles | §5.1 |
-| Interactive function durability | up to 2,000 wetting–dewetting cycles tested | §5.3 |
-| Electrode spacing | 0.5 mm | §3.2 and §4.2 |
+| Quantity | Value |
+|----------|-------|
+| Luminance at 800 Vpp, 30% RH → 90% RH | 1021 → 1550 cd/m² (+51.8%) |
+| Share of the increase between 70% and 90% RH | about 90% (476 of 529 cd/m²) |
+| Hysteresis (largest branch difference) | 4.35% of the luminance span, at 85% RH, with a 5 min dwell per point |
+| 90% response / recovery time, 20 µm humidity layer | 27.2 s / 52.1 s |
+| Bending, 500 cycles at 10 mm radius, 1400 Vpp | 88.1% of flat-state luminance retained; sheet resistance 0.85 → 1.01 Ω/sq |
 
-Section 5.1 also reports high optical transparency in the off-state and good thickness uniformity of the blade-coated layers across centimeter-scale areas. Section 5.3 describes hand-drawn luminescent patterns from wet-finger motion and proximity-triggered emission.
+The response is strongly nonlinear: luminance changes by only 18 cd/m² between 30% and 60% RH, so the device is better suited to signaling high humidity than to resolving small changes at moderate humidity.
 
-## Figures from the manuscript
+![Wet-finger tracing](figures/fig7-wet-finger-tracing-photo.jpg)
 
-Full captions are in [`figures/paper/README.md`](figures/paper/README.md).
+*Localized electroluminescence on D1 (800 Vpp, 1 kHz) after the surface was traced with a wet fingertip, photographed in a dark room. Qualitative. Drive was through a 1 MΩ series resistor with the high-voltage connections isolated from the body.*
 
-*From Kopp, M. B., Printable Organic Light-Emitting Diodes for Transparent Display and Visualized Sensing. Unpublished manuscript (2026), Maximilian B. Kopp.*
+![Coated panels from the fabrication batch under room light](figures/fig2-coated-panels-under-room-light.jpg)
 
-![Device layer-stack layout, manuscript Figure 1](figures/paper/fig01-device-layer-stack-layout.jpg)
+*Printed and coated panels on PET from the batch that included D1, with test leads attached, under room lighting. The photograph shows the coated appearance; electroluminescence is shown above.*
 
-*Manuscript Figure 1 (§4.2): Figure Layout of Substrate. Exploded schematic of the flexible substrate, cross-finger electrodes, luminescence layer, and sensing layer.*
 
-![Device array testing, manuscript Figure 2](figures/paper/fig02-device-array-testing-in-light.jpg)
-
-*Manuscript Figure 2 (§5.2): Device Array Testing in Light. Laboratory photograph of printed electrode arrays under test.*
-
-![Hand-drawn luminescence patterns, manuscript Figure 3](figures/paper/fig03-hand-drawn-luminescence-patterns.jpg)
-
-*Manuscript Figure 3 (§5.3): Photos: Hand-drawn luminescence patterns — localized emission triggered by finger. Caption as printed on the figure.*
 
 ## Limitations
 
-- Laboratory-stage devices; results are as stated in the manuscript, which is still under peer review.
-- Humidity response was characterized on bench samples only; long-term stability and calibration are not yet established.
+- One representative device. Device-to-device variation, reproducibility over repeated humidity cycles and long-term stability have not been established; no statistical uncertainty can be given.
+- Intermediate humidity points were held for 5 min and may not be at equilibrium, so the shape of the curve between 70% and 85% RH and the hysteresis value are properties of this scan protocol. The decreasing branch lay below the increasing branch at every intermediate point, which suggests a time-dependent decrease in luminance during the sweep contributed to the difference.
+- In the transient tests the device was briefly (5–8 s) exposed to room air while it was moved between chambers.
+- The 0.5 mm coplanar gap needs a high drive voltage. Luminance fell steadily under repeated bending (11.9% after 500 cycles at 10 mm), so the stack is not yet adequate for applications involving repeated flexing.
+- Effects of temperature and other vapors are untested. Absolute luminance depends on drive conditions and aging, so a practical indicator would need a reference region with an inert top layer on the same panel, or a threshold-type readout.
+- Controls without the humidity-responsive layer, and with an inert top layer, are planned ([docs/roadmap.md](docs/roadmap.md)).
 
-## Citation
-
-Kopp, Maximilian B. *Printable Organic Light-Emitting Diodes for Transparent Display and Visualized Sensing.* Unpublished manuscript (2026), Maximilian B. Kopp.
-
-## How to reproduce
+## Reproduce
 
 ```bash
-python src/reproduce_stated_results.py
+python src/reproduce_stated_results.py    # arithmetic checks on data/panel-summary-results.csv (standard library only)
 ```
 
-The script loads the packaged CSVs and checks that the stated values (luminance threshold, humidity range, sensitivity wording, bend-test figures, cycle counts, electrode spacing, and process ranges) match the manuscript prose transcribed in `data/`.
-
-CSV header comments name the manuscript section for every number. See `data/NOTES.md`.
-
-## Repository Structure
+## Repository structure
 
 ```
 printable-oled-humidity-sensor/
-├── data/               # Numbers stated in the manuscript
-├── figures/paper/      # Figures from the manuscript
+├── data/               # panel-summary-results.csv, panel-fabrication-and-layers.csv
+├── docs/               # method notes and roadmap
+├── figures/            # device schematic, photographs
 ├── src/                # reproduce_stated_results.py
+├── CITATION.cff
 ├── README.md
 ├── requirements.txt
 └── LICENSE
 ```
 
+## Citation
+
+Kopp, M. B. *Printed Flexible AC Electroluminescent Panel for Visual Indication of High Humidity.* Manuscript submitted to the *Journal of the Society for Information Display* (under review). See [CITATION.cff](CITATION.cff). The data availability statement of the manuscript reads: "The data supporting the findings of this study are available from the author on reasonable request."
+
 ## License
 
-Source code in this repository is licensed under the MIT License. See [LICENSE](LICENSE).
-
-Figures and data are © Maximilian Kopp.
+Source code in this repository is licensed under the MIT License. See [LICENSE](LICENSE). Figures and data are © Maximilian Kopp.
 
 ## Contact
 
-**Maximilian Kopp** — [maxkopp2007@gmail.com](mailto:maxkopp2007@gmail.com) | [maxkopptech.com](https://www.maxkopptech.com) | [ORCID](https://orcid.org/0009-0008-6431-8137) | [Google Scholar](https://scholar.google.com/citations?user=TrKuDMsAAAAJ) | [LinkedIn](https://www.linkedin.com/in/maxkopp)
+**Maximilian Kopp** — [maxkopp2030@gmail.com](mailto:maxkopp2030@gmail.com) | mbk6@rice.edu | [maxkopptech.com](https://www.maxkopptech.com) | [ORCID](https://orcid.org/0009-0008-6431-8137) | [Google Scholar](https://scholar.google.com/citations?user=TrKuDMsAAAAJ) | [LinkedIn](https://www.linkedin.com/in/maxkopp)
